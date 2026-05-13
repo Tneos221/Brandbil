@@ -6,7 +6,6 @@
 * Its an automatic car that when activated its going to look after a flame
 * and then its going to throw water at it.
 */
-
 #include <Servo.h>
 #include <Adafruit_NeoPixel.h>
 
@@ -38,13 +37,6 @@ void turnRight();
 void sweepServo();
 void handleFlame();
 
-/*
-* This function sets up all the pins and components when the robot starts.
-* It centers the servo, turns off the pump, stops the motors and sets
-* the NeoPixel ring to green to show the robot is ready.
-* Parameters: None
-* Returns: None
-*/
 void setup() {
   Serial.begin(9600);
   scanServo.attach(SERVO_PIN);
@@ -66,13 +58,6 @@ void setup() {
   Serial.println("=== Flame Detection System ONLINE ===");
 }
 
-/*
-* This function runs continuously and checks if a flame is detected.
-* While no flame is found it keeps sweeping the servo left and right.
-* When a flame is detected it saves the angle and calls handleFlame.
-* Parameters: None
-* Returns: None
-*/
 void loop() {
   if (!flameDetected) {
     sweepServo();
