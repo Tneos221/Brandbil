@@ -126,7 +126,7 @@ void handleFlame() {
       break;
     }
 
-    if (servoAngle < 160) {
+    if (servoAngle < 165) {             
       if (turningLeft) {
         turnLeft();
       } else {
@@ -143,11 +143,6 @@ void handleFlame() {
       Serial.println("Pump facing flame! Activating pump...");
       break;
     }
-
-    if (analogRead(FLAME_SENSOR_PIN) < FLAME_THRESHOLD) {
-      flameAngle = servoAngle;
-    }
-
     delay(30);
   }
 
